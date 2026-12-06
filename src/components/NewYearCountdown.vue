@@ -65,7 +65,7 @@ const updatePageMeta = () => {
   document.title = config.value.tabTitle
   const link: HTMLLinkElement =
     document.querySelector("link[rel*='icon']") || document.createElement('link')
-  link.type = 'image/x-icon'
+  link.type = 'image/webp'
   link.rel = 'shortcut icon'
   link.href = config.value.tabIcon
 
