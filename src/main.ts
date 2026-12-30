@@ -5,6 +5,7 @@ import { createPinia } from 'pinia'
 
 import App from './App.vue'
 import router from './router'
+import { getCountdownCycle } from './composables/countdownCycle'
 
 // 导入背景图片
 import bgDefault from './assets/恭喜发财.webp'
@@ -15,6 +16,10 @@ import iconTab from './assets/恭喜发财图标.webp'
 const app = createApp(App)
 
 // --- 全局配置变量 (Moved from NewYearCountdown.vue) ---
+
+// 本轮倒计时的年份与目标时间（元宵后自动滚动到下一年）
+const cycle = getCountdownCycle()
+const year = cycle.year
 
 // 1. 调试/测试变量：强制显示时间已到效果
 const time_to_date = ref(false) // 第一阶段：元旦
@@ -27,8 +32,8 @@ const config = ref({
     // 默认背景 (倒计时进行中)
     default: {
       image: `url("${bgDefault}")`,
-      title: '🎉 2026 倒计时 🎉',
-      maskText: '🎉 2026 倒计时 🎉', // 遮罩文字
+      title: `🎉 ${year} 倒计时 🎉`,
+      maskText: `🎉 ${year} 倒计时 🎉`, // 遮罩文字
       maskColor: '#84b2d1ff', // 遮罩颜色
       textColor: 'black', // 字体颜色
       cardBackgroundColor: 'rgba(255, 255, 255, 0.1)', // 卡片背景 (控制模糊暗度)
@@ -42,7 +47,7 @@ const config = ref({
         backgroundRepeat: 'no-repeat',
       },
     },
-    // 元旦背景 (2026元旦到达)
+    // 元旦背景 (元旦到达)
     newYear: {
       image: `url("${bgNewYear}")`,
       title: '🎉 新年快乐! 🎉',
@@ -61,10 +66,10 @@ const config = ref({
         backgroundRepeat: 'no-repeat',
       },
     },
-    // 春节背景 (2026春节到达)
+    // 春节背景 (春节到达)
     chineseNewYear: {
       image: `url("${bgChineseNewYear}")`,
-      title: '🎉 2026 新春快乐 🎉',
+      title: `🎉 ${year} 新春快乐 🎉`,
       maskText: '🧨 恭喜发财，万事如意！ 🧨',
       maskColor: '#d33030ff', // 深红色
       textColor: 'white',
@@ -81,7 +86,7 @@ const config = ref({
     },
   },
   // 浏览器标签页标题
-  tabTitle: '2026 跨年倒计时',
+  tabTitle: `${year} 跨年倒计时`,
   // 浏览器标签页图标 (可以是本地路径或 URL)
   tabIcon: iconTab,
   // 遮罩显示时间 (毫秒)，如果不设置则根据字幕长度自动计算
@@ -93,17 +98,17 @@ const config = ref({
 // 3. 倒计时配置
 const countdowns = ref({
   newYear: {
-    targetDate: '2026-01-01T00:00:00+08:00', // 目标时间
+    targetDate: cycle.newYearTarget, // 目标时间
     label: '距离元旦还有', // 倒计时进行时的标题
     arrivedTexts: [
       // 时间到达后的文案 (数组每一项为一行)
-      '再见，2025',
-      '欢迎，2026',
+      `再见，${year - 1}`,
+      `欢迎，${year}`,
       '新年快乐！Happy New Year!',
     ],
   },
   chineseNewYear: {
-    targetDate: '2026-02-17T00:00:00+08:00',
+    targetDate: cycle.chineseNewYearTarget,
     label: '距离春节还有',
     arrivedTexts: ['春节快乐!', '祝屏幕前的您万事如意，阖家幸福!'],
   },
